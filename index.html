@@ -743,6 +743,31 @@ table.plan th{background:var(--accl)}
 #themeSpot .pic img{width:100%;aspect-ratio:3/2;object-fit:cover}
 #themeSpot.portrait .pic img{aspect-ratio:auto;object-fit:contain}
 /* ---------- v22 版面與色彩優化 ---------- */
+
+/* v23 聲音積木下方的注音積木 */
+.sor-row{margin:8px auto 4px;max-width:560px;background:#fff;border:2px dashed #f3c9bf;border-radius:16px;padding:8px 12px 12px;text-align:center}
+.sor-row[hidden]{display:none}
+.sor-hd{font-weight:800;color:#9a4a36;font-size:15px;margin-bottom:6px}
+.sor-hd span{font-weight:500;font-size:12px;color:#a3776b;margin-left:4px}
+.sor-body{display:flex;justify-content:center;cursor:pointer}
+.sor-row .bw .bsys{gap:clamp(6px,2vw,12px)}
+.sor-row .bk{width:clamp(38px,11vw,60px);height:clamp(38px,11vw,60px)}
+.sor-row .bt{font-size:clamp(15px,4vw,20px)}
+/* v23 聲音積木 手機版：積木與車廂排成一列 */
+.blend-wrap{align-items:center}
+.blend-wrap button{min-width:64px}
+.blend-wrap > span{color:var(--ink)}
+@media (max-width:560px){
+  .blocks{flex-wrap:nowrap;gap:6px}
+  .blk{flex:1 1 0;min-width:0;max-width:78px;padding:8px 4px;font-size:22px}
+  .blk small{font-size:12px}
+  #blendPick{flex-wrap:nowrap;gap:5px;overflow-x:auto;justify-content:center;scrollbar-width:none}
+  #blendPick .btn{padding:6px 10px;font-size:14px;flex:0 0 auto}
+  .blend-wrap{flex-wrap:nowrap;gap:4px}
+  .blend-wrap button{min-width:0;flex:1 1 0;max-width:64px;padding:12px 4px;font-size:21px}
+  .blend-wrap > span span{font-size:17px !important}
+}
+
 .unit-banner{position:relative;margin:6px 0 14px;border-radius:18px;overflow:hidden;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.14);max-width:760px}
 .unit-banner img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 .unit-banner figcaption{position:absolute;right:10px;bottom:10px;background:rgba(255,255,255,.92);color:var(--grass-d);font-weight:800;font-size:14px;padding:4px 12px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
@@ -912,6 +937,7 @@ table.plan th{background:var(--accl)}
     <div class="opts" id="sbOpts"></div>
     <div class="fb" id="sbFb"></div>
     <div class="blocks" id="sbBlocks"></div>
+    <div class="sor-row" id="sbSor" hidden></div>
     <div class="legend"><span class="v">母音</span><span>子音</span></div>
     <div class="row" style="justify-content:center;margin-top:12px">
       <button class="btn ghost sm" id="sbShow">查看聲音積木</button>
@@ -924,6 +950,7 @@ table.plan th{background:var(--accl)}
     <p class="lead">依序點每一節車廂，自己說出那個聲音；越說越快，最後按「🚂 合起來」聽聽看是不是這個單字。</p>
     <div class="row" style="justify-content:center" id="blendPick"></div>
     <div class="blend-wrap" id="blendCars"></div>
+    <div class="sor-row" id="blendSor"></div>
     <div class="row" style="justify-content:center"><button class="btn gold" id="blendGo">🚂 合起來！</button></div>
     <div class="fb ok" id="blendFb"></div>
     <div class="rec" data-rec="blend"><span class="lab">🎙️ 我來唸</span></div>
@@ -2414,7 +2441,7 @@ function sbRender(){
   var d=$("sbDots");d.innerHTML="";
   sb.forEach(function(x,i){var c=el("i",(i===sbI?"cur":"")+(sbDone[x.w]?" ok":""),sbDone[x.w]?"⭐":String(i+1));d.appendChild(c);});
   var cur=sb[sbI];$("sbWord").textContent=cur.w;$("sbZh").textContent=cur.z;
-  $("sbFb").textContent="";$("sbFb").className="fb";$("sbBlocks").innerHTML="";sbAnswered=false;
+  $("sbFb").textContent="";$("sbFb").className="fb";$("sbBlocks").innerHTML="";$("sbSor").hidden=true;$("sbSor").innerHTML="";sbAnswered=false;
   var o=$("sbOpts");o.innerHTML="";
   [2,3,4,5].forEach(function(n){var b=el("button","",n+" 個");b.type="button";
     b.addEventListener("click",function(){
@@ -2429,7 +2456,10 @@ function sbRender2(){var d=$("sbDots");d.querySelectorAll("i").forEach(function(
 function sbShow(){
   var box=$("sbBlocks");box.innerHTML="";var cur=sb[sbI];
   cur.ph.forEach(function(p,i){var b=el("div","blk "+p[2],p[0]+"<small>"+p[1]+"</small>");box.appendChild(b);setTimeout(function(){b.classList.add("show");},120*i+30);});
+  sorRow($("sbSor"),cur.w);
 }
+function sorRow(box,w){box.innerHTML='<div class="sor-hd">🧱 注音積木 <span>英文口說一點通</span></div><div class="sor-body">'+blkHTML(w)+'</div>';box.hidden=false;
+  box.querySelector(".sor-body").addEventListener("click",function(){speak(w);});}
 $("sbSay").addEventListener("click",function(){speak(sb[sbI].w);});
 $("sbSlow").addEventListener("click",function(){
   var cur=sb[sbI];sbShow();var i=0;
@@ -2452,6 +2482,7 @@ function blendRender(){
   sb[blendI].ph.forEach(function(p,i){var b=el("button","",p[0]);b.style.background=p[2]==="v"?"var(--vowel)":"var(--cons)";
     b.addEventListener("click",function(){$("blendFb").textContent="說出 "+p[1]+"！";blendHeard=Math.max(blendHeard,i+1);b.style.outline="4px solid #fab005";});
     cars.appendChild(b);if(i<sb[blendI].ph.length-1)cars.appendChild(el("span","","<span style='font-size:26px'>➜</span>"));});
+  sorRow($("blendSor"),sb[blendI].w);
 }
 $("blendGo").addEventListener("click",function(){var w=sb[blendI].w;speak(w,{rate:.75});$("blendFb").textContent="🚂 "+sb[blendI].ph.map(function(p){return p[0];}).join(" + ")+" = "+w+"！";markTask("builder");});
 blendRender();
