@@ -2241,11 +2241,11 @@ var kPack=null,kPackP=null,kBins={},kUrls={};
 function kLoadPack(){
   if(kPackP)return kPackP;
   if(!window.fetch){kPackP={then:function(f){f(false);}};return kPackP;}
-  kPackP=fetch("kokoro/pack.json?v=6").then(function(r){return r.ok?r.json():null;}).then(function(j){kPack=j||false;return kPack;},function(){kPack=false;return false;});
+  kPackP=fetch("kokoro/pack.json?v=7").then(function(r){return r.ok?r.json():null;}).then(function(j){kPack=j||false;return kPack;},function(){kPack=false;return false;});
   return kPackP;
 }
 function kBin(g){
-  if(!kBins[g])kBins[g]=fetch("kokoro/pk_"+g+".mp3?v=6").then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).catch(function(e){delete kBins[g];throw e;});
+  if(!kBins[g])kBins[g]=fetch("kokoro/pk_"+g+".mp3?v=7").then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).catch(function(e){delete kBins[g];throw e;});
   return kBins[g];
 }
 function kSrc(nm,cb){
