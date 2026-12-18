@@ -745,6 +745,58 @@ table.plan th{background:var(--accl)}
 /* ---------- v22 版面與色彩優化 ---------- */
 
 .hd-chant-pic{max-width:560px;margin:6px auto 10px}.hd-chant-pic img{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+
+/* v25 故事對話練習 */
+.talk-card .tk-h{margin:18px 0 4px}
+.tk-sub{color:var(--muted);font-size:14px;margin:0 0 8px}
+.prer{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 4px}
+.prer div{border:2px solid #8aa6c1;background:#eef4fa;border-radius:14px;padding:8px 6px;text-align:center;transition:.2s}
+.prer div:nth-child(even){border-color:#8fb09a;background:#eef5ee}
+.prer b{display:block;font-size:15px}.prer b i{font-style:normal;font-family:inherit;color:var(--sky-d)}
+.prer small{display:block;color:var(--muted);font-size:12px;line-height:1.3}
+.prer div.on{transform:translateY(-2px);box-shadow:0 0 0 3px var(--gold);background:#fff8db}
+@media(max-width:560px){.prer{grid-template-columns:repeat(2,1fr)}}
+.tk-a{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(max-width:560px){.tk-a{grid-template-columns:1fr}}
+.tka{background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 12px;cursor:pointer;position:relative}
+.tka .ty{display:inline-block;font-size:12px;font-weight:800;color:#fff;border-radius:999px;padding:1px 10px;margin-bottom:4px}
+.tka.t0 .ty{background:#339af0}.tka.t1 .ty{background:#2f9e44}.tka.t2 .ty{background:#e67700}.tka.t3 .ty{background:#d6336c}
+.tka.t0{border-color:#a5d8ff}.tka.t1{border-color:#b2f2bb}.tka.t2{border-color:#ffd8a8}.tka.t3{border-color:#fcc2d7}
+.tka .q{font-size:18px;font-weight:800;display:flex;gap:6px;align-items:center}
+.tka .zh{color:var(--muted);font-size:13px}
+.tka .ans{margin-top:8px;background:var(--alt);border-radius:12px;padding:6px 10px}
+.tka .ans b{font-size:16px}.tka .ans[hidden]{display:none}
+.tka .shw{margin-top:6px}
+.tkb-tabs,.tkc-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tkb-tabs button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-weight:700;cursor:pointer}
+.tkb-tabs button.on{background:var(--sky);border-color:var(--sky);color:#fff}
+.tkb-tabs button.ok::after{content:" ✓"}
+.tkb-line{display:flex;gap:8px;align-items:flex-start;margin:6px 0;animation:tkIn .3s}
+.tkb-line .who{flex:0 0 auto;font-size:13px;font-weight:800;border-radius:10px;padding:4px 8px;white-space:nowrap}
+.tkb-line.t .who{background:#d0ebff;color:#1864ab}.tkb-line.s .who{background:#d3f9d8;color:#1f6f30}
+.tkb-line .say{background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px 10px;flex:1;min-width:0}
+.tkb-line .say b{font-size:17px}.tkb-line .say small{display:block;color:var(--muted)}
+@keyframes tkIn{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.tk-tiles{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+.tk-tiles button{border:2px solid #ffd43b;background:#fff9db;border-radius:12px;padding:6px 10px;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit}
+.tk-tiles button[disabled]{opacity:.25}
+.tk-build{min-height:48px;border:2px dashed #74c0fc;border-radius:14px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;background:#f8fbff}
+.tk-build button{border:2px solid #74c0fc;background:#e7f5ff;border-radius:12px;padding:6px 10px;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit}
+.tk-build.good{border-color:#2f9e44;background:#ebfbee}.tk-build.bad{animation:tkShake .4s}
+@keyframes tkShake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tk-slots{display:grid;gap:8px;margin:6px 0}
+.tk-slot{display:flex;gap:8px;align-items:center;border:2px dashed #b197fc;border-radius:14px;padding:6px 10px;min-height:46px;background:#f8f0fc;cursor:pointer}
+.tk-slot .cue{flex:0 0 auto;font-weight:800;color:#7048e8;font-size:17px;min-width:70px}
+.tk-slot .tx{flex:1;font-size:16px;min-width:0}
+.tk-slot.fill{border-style:solid;background:#fff}
+.tk-slot.right{border-color:#2f9e44;background:#ebfbee}
+.tk-slot.wrong{border-color:#f03e3e;background:#fff5f5}
+.tk-slot .tx small{display:block;color:var(--muted);font-size:12px}
+.tk-c.hidecue .tk-slot .tx b,.tk-c.hidecue .tk-slot .tx small{filter:blur(6px);user-select:none}
+.tk-pool{display:grid;gap:6px;margin:8px 0}
+.tk-pool button{text-align:left;border:2px solid #e5dbff;background:#fff;border-radius:12px;padding:8px 10px;font-size:15px;cursor:pointer;font-family:inherit}
+.tk-pool button[disabled]{opacity:.3}
+.tk-end textarea{width:100%;min-height:70px;border:2px solid var(--line);border-radius:12px;padding:8px;font-size:16px;font-family:inherit;box-sizing:border-box}
 /* v23 聲音積木下方的注音積木 */
 .sor-row{margin:8px auto 4px;max-width:560px;background:#fff;border:2px dashed #f3c9bf;border-radius:16px;padding:8px 12px 12px;text-align:center}
 .sor-row[hidden]{display:none}
@@ -1028,6 +1080,21 @@ table.plan th{background:var(--accl)}
     <div class="story" id="storyBox"></div>
     <div class="rec" data-rec="story"><span class="lab">🎙️ 我當說書人</span></div>
   </div>
+  <div class="card talk-card" id="stStoryTalkCard">
+    <h2><span class="tag">對話</span>故事對話練習｜Story Talk</h2>
+    <p class="lead">讀完《<span class="en">One More Try</span>》，用四個步驟練說話：老師提問 → 你回答 → 老師延伸 → 你再說一次！</p>
+    <div class="prer" data-k="01"></div>
+    <h3 class="tk-h">🅰️ 活動 A｜安迪哥故事提問卡</h3>
+    <p class="tk-sub">點卡片聽問題，先自己回答，再按「💡 示範回答」對對看。</p>
+    <div class="tk-a" id="stTkA"></div>
+    <h3 class="tk-h">🅱️ 活動 B｜把短句說成完整句</h3>
+    <p class="tk-sub">老師問、你先用短短的話回答，老師幫你說成完整句，最後換你排出完整句再說一次！</p>
+    <div class="tk-b" id="stTkB"></div>
+    <h3 class="tk-h">🅲 活動 C｜故事重述與創作</h3>
+    <p class="tk-sub">用 <b class="en">First… → Then… → Finally…</b> 把故事排一排、說一說；會了就撤除提示，自己說，或改寫結局！</p>
+    <div class="tk-c" id="stTkC"></div>
+    <div class="rec" data-rec="talk-01"><span class="lab">🎙️ 我來重述故事</span></div>
+  </div>
   <div class="card">
     <h2><span class="tag">生活</span>生活延伸語塊</h2>
     <p class="lead">這些語塊不只在足球場上用得到，在日常學習、遊戲與生活中也能直接運用。</p>
@@ -1053,6 +1120,7 @@ table.plan th{background:var(--accl)}
       <button class="btn sm sky" data-target="gear" data-anchor="gChunkCard">🧩 語塊組裝</button>
       <button class="btn sm sky" data-target="gear" data-anchor="gChantCard">🎵 裝備童謠</button>
       <button class="btn sm sky" data-target="gear" data-anchor="gStoryCard">📖 我的釘鞋呢？</button>
+      <button class="btn sm sky" data-target="gear" data-anchor="gStoryTalkCard">💬 故事對話</button>
     </div>
   </div>
 
@@ -1124,6 +1192,21 @@ table.plan th{background:var(--accl)}
     <div class="rec" data-rec="gear-story"><span class="lab">🎙️ 我當說書人</span></div>
     <div class="row" style="justify-content:center;margin-top:14px"><button class="btn gold" id="gBadge">🏅 我完成 Gear Up! 了</button><button class="btn sky" data-target="field">下一堂：03 On the Field ➜</button></div>
   </div>
+  <div class="card talk-card" id="gStoryTalkCard">
+    <h2><span class="tag">對話</span>故事對話練習｜Story Talk</h2>
+    <p class="lead">讀完《<span class="en">Where Are My Cleats?</span>》，用四個步驟練說話：老師提問 → 你回答 → 老師延伸 → 你再說一次！</p>
+    <div class="prer" data-k="02"></div>
+    <h3 class="tk-h">🅰️ 活動 A｜安迪哥故事提問卡</h3>
+    <p class="tk-sub">點卡片聽問題，先自己回答，再按「💡 示範回答」對對看。</p>
+    <div class="tk-a" id="gTkA"></div>
+    <h3 class="tk-h">🅱️ 活動 B｜把短句說成完整句</h3>
+    <p class="tk-sub">老師問、你先用短短的話回答，老師幫你說成完整句，最後換你排出完整句再說一次！</p>
+    <div class="tk-b" id="gTkB"></div>
+    <h3 class="tk-h">🅲 活動 C｜故事重述與創作</h3>
+    <p class="tk-sub">用 <b class="en">First… → Then… → Finally…</b> 把故事排一排、說一說；會了就撤除提示，自己說，或改寫結局！</p>
+    <div class="tk-c" id="gTkC"></div>
+    <div class="rec" data-rec="talk-02"><span class="lab">🎙️ 我來重述故事</span></div>
+  </div>
 </section>
 
 <!-- FIELD 03 -->
@@ -1139,6 +1222,7 @@ table.plan th{background:var(--accl)}
       <button class="btn sm sky" data-target="field" data-anchor="fdChunkCard">🧩 語塊組裝</button>
       <button class="btn sm sky" data-target="field" data-anchor="fdChantCard">🎵 球場童謠</button>
       <button class="btn sm sky" data-target="field" data-anchor="fdStoryCard">📖 找到達陣區</button>
+      <button class="btn sm sky" data-target="field" data-anchor="fdStoryTalkCard">💬 故事對話</button>
     </div>
   </div>
 
@@ -1211,6 +1295,21 @@ table.plan th{background:var(--accl)}
     <div class="rec" data-rec="field-story"><span class="lab">🎙️ 我當說書人</span></div>
     <div class="row" style="justify-content:center;margin-top:14px"><button class="btn gold" id="fdBadge">🏅 我完成 On the Field 了</button><button class="btn sky" data-target="team">下一堂：04 Meet the Team ➜</button></div>
   </div>
+  <div class="card talk-card" id="fdStoryTalkCard">
+    <h2><span class="tag">對話</span>故事對話練習｜Story Talk</h2>
+    <p class="lead">讀完《<span class="en">Little Andy Finds the End Zone</span>》，用四個步驟練說話：老師提問 → 你回答 → 老師延伸 → 你再說一次！</p>
+    <div class="prer" data-k="03"></div>
+    <h3 class="tk-h">🅰️ 活動 A｜安迪哥故事提問卡</h3>
+    <p class="tk-sub">點卡片聽問題，先自己回答，再按「💡 示範回答」對對看。</p>
+    <div class="tk-a" id="fdTkA"></div>
+    <h3 class="tk-h">🅱️ 活動 B｜把短句說成完整句</h3>
+    <p class="tk-sub">老師問、你先用短短的話回答，老師幫你說成完整句，最後換你排出完整句再說一次！</p>
+    <div class="tk-b" id="fdTkB"></div>
+    <h3 class="tk-h">🅲 活動 C｜故事重述與創作</h3>
+    <p class="tk-sub">用 <b class="en">First… → Then… → Finally…</b> 把故事排一排、說一說；會了就撤除提示，自己說，或改寫結局！</p>
+    <div class="tk-c" id="fdTkC"></div>
+    <div class="rec" data-rec="talk-03"><span class="lab">🎙️ 我來重述故事</span></div>
+  </div>
 </section>
 
 <!-- TEAM 04 -->
@@ -1226,6 +1325,7 @@ table.plan th{background:var(--accl)}
       <button class="btn sm sky" data-target="team" data-anchor="tmChunkCard">🧩 語塊組裝</button>
       <button class="btn sm sky" data-target="team" data-anchor="tmChantCard">🎵 球隊童謠</button>
       <button class="btn sm sky" data-target="team" data-anchor="tmStoryCard">📖 歡迎加入</button>
+      <button class="btn sm sky" data-target="team" data-anchor="tmStoryTalkCard">💬 故事對話</button>
     </div>
   </div>
 
@@ -1299,6 +1399,21 @@ table.plan th{background:var(--accl)}
     <div class="rec" data-rec="team-story"><span class="lab">🎙️ 我當說書人</span></div>
     <div class="row" style="justify-content:center;margin-top:14px"><button class="btn gold" id="tmBadge">🏅 我完成 Meet the Team 了</button><button class="btn sky" data-target="huddle">下一堂：05 Huddle Up! ➜</button></div>
   </div>
+  <div class="card talk-card" id="tmStoryTalkCard">
+    <h2><span class="tag">對話</span>故事對話練習｜Story Talk</h2>
+    <p class="lead">讀完《<span class="en">Welcome to the Team</span>》，用四個步驟練說話：老師提問 → 你回答 → 老師延伸 → 你再說一次！</p>
+    <div class="prer" data-k="04"></div>
+    <h3 class="tk-h">🅰️ 活動 A｜安迪哥故事提問卡</h3>
+    <p class="tk-sub">點卡片聽問題，先自己回答，再按「💡 示範回答」對對看。</p>
+    <div class="tk-a" id="tmTkA"></div>
+    <h3 class="tk-h">🅱️ 活動 B｜把短句說成完整句</h3>
+    <p class="tk-sub">老師問、你先用短短的話回答，老師幫你說成完整句，最後換你排出完整句再說一次！</p>
+    <div class="tk-b" id="tmTkB"></div>
+    <h3 class="tk-h">🅲 活動 C｜故事重述與創作</h3>
+    <p class="tk-sub">用 <b class="en">First… → Then… → Finally…</b> 把故事排一排、說一說；會了就撤除提示，自己說，或改寫結局！</p>
+    <div class="tk-c" id="tmTkC"></div>
+    <div class="rec" data-rec="talk-04"><span class="lab">🎙️ 我來重述故事</span></div>
+  </div>
 </section>
 
 <!-- HUDDLE 05 -->
@@ -1320,6 +1435,7 @@ table.plan th{background:var(--accl)}
       <button class="btn sm sky" data-target="huddle" data-anchor="hdChunkCard">🧩 語塊組裝</button>
       <button class="btn sm sky" data-target="huddle" data-anchor="hdChantCard">🎵 Huddle 童謠</button>
       <button class="btn sm sky" data-target="huddle" data-anchor="hdStoryCard">📖 最棒的計畫</button>
+      <button class="btn sm sky" data-target="huddle" data-anchor="hdStoryTalkCard">💬 故事對話</button>
     </div>
   </div>
 
@@ -1395,6 +1511,21 @@ table.plan th{background:var(--accl)}
     <div class="rec" data-rec="huddle-story"><span class="lab">🎙️ 我當說書人</span></div>
     <div class="row" style="justify-content:center;margin-top:14px"><button class="btn gold" id="hdBadge">🏅 我完成 Huddle Up! 了</button><button class="btn sky" data-target="touchdown">下一堂：06 Touchdown! ➜</button></div>
   </div>
+  <div class="card talk-card" id="hdStoryTalkCard">
+    <h2><span class="tag">對話</span>故事對話練習｜Story Talk</h2>
+    <p class="lead">讀完《<span class="en">The Best Plan</span>》，用四個步驟練說話：老師提問 → 你回答 → 老師延伸 → 你再說一次！</p>
+    <div class="prer" data-k="05"></div>
+    <h3 class="tk-h">🅰️ 活動 A｜安迪哥故事提問卡</h3>
+    <p class="tk-sub">點卡片聽問題，先自己回答，再按「💡 示範回答」對對看。</p>
+    <div class="tk-a" id="hdTkA"></div>
+    <h3 class="tk-h">🅱️ 活動 B｜把短句說成完整句</h3>
+    <p class="tk-sub">老師問、你先用短短的話回答，老師幫你說成完整句，最後換你排出完整句再說一次！</p>
+    <div class="tk-b" id="hdTkB"></div>
+    <h3 class="tk-h">🅲 活動 C｜故事重述與創作</h3>
+    <p class="tk-sub">用 <b class="en">First… → Then… → Finally…</b> 把故事排一排、說一說；會了就撤除提示，自己說，或改寫結局！</p>
+    <div class="tk-c" id="hdTkC"></div>
+    <div class="rec" data-rec="talk-05"><span class="lab">🎙️ 我來重述故事</span></div>
+  </div>
 </section>
 
 <!-- TOUCHDOWN 06 -->
@@ -1411,6 +1542,7 @@ table.plan th{background:var(--accl)}
       <button class="btn sm sky" data-target="touchdown" data-anchor="tdChunkCard">🧩 語塊組裝</button>
       <button class="btn sm sky" data-target="touchdown" data-anchor="tdChantCard">🎵 得分童謠</button>
       <button class="btn sm sky" data-target="touchdown" data-anchor="tdStoryCard">📖 Good Game!</button>
+      <button class="btn sm sky" data-target="touchdown" data-anchor="tdStoryTalkCard">💬 故事對話</button>
     </div>
   </div>
 
@@ -1482,6 +1614,21 @@ table.plan th{background:var(--accl)}
     <div class="rec" data-rec="td-story"><span class="lab">🎙️ 我當說書人</span></div>
     <div class="row" style="justify-content:center;margin-top:14px"><button class="btn gold" id="tdBadge">🏅 我完成 Touchdown! 了</button><button class="btn sky" data-target="wave">下一堂：07 A Wave of Kindness ➜</button></div>
   </div>
+  <div class="card talk-card" id="tdStoryTalkCard">
+    <h2><span class="tag">對話</span>故事對話練習｜Story Talk</h2>
+    <p class="lead">讀完《<span class="en">Good Game!</span>》，用四個步驟練說話：老師提問 → 你回答 → 老師延伸 → 你再說一次！</p>
+    <div class="prer" data-k="06"></div>
+    <h3 class="tk-h">🅰️ 活動 A｜安迪哥故事提問卡</h3>
+    <p class="tk-sub">點卡片聽問題，先自己回答，再按「💡 示範回答」對對看。</p>
+    <div class="tk-a" id="tdTkA"></div>
+    <h3 class="tk-h">🅱️ 活動 B｜把短句說成完整句</h3>
+    <p class="tk-sub">老師問、你先用短短的話回答，老師幫你說成完整句，最後換你排出完整句再說一次！</p>
+    <div class="tk-b" id="tdTkB"></div>
+    <h3 class="tk-h">🅲 活動 C｜故事重述與創作</h3>
+    <p class="tk-sub">用 <b class="en">First… → Then… → Finally…</b> 把故事排一排、說一說；會了就撤除提示，自己說，或改寫結局！</p>
+    <div class="tk-c" id="tdTkC"></div>
+    <div class="rec" data-rec="talk-06"><span class="lab">🎙️ 我來重述故事</span></div>
+  </div>
 </section>
 
 <!-- WAVE 07 -->
@@ -1505,6 +1652,7 @@ table.plan th{background:var(--accl)}
       <button class="btn sm sky" data-target="wave" data-anchor="wvChunkCard">🧩 語塊組裝</button>
       <button class="btn sm sky" data-target="wave" data-anchor="wvChantCard">🎵 揮手童謠</button>
       <button class="btn sm sky" data-target="wave" data-anchor="wvStoryCard">📖 小小的揮手</button>
+      <button class="btn sm sky" data-target="wave" data-anchor="wvStoryTalkCard">💬 故事對話</button>
     </div>
   </div>
 
@@ -1583,6 +1731,21 @@ table.plan th{background:var(--accl)}
     <div class="rec" data-rec="wave-story"><span class="lab">🎙️ 我當說書人</span></div>
     <div class="row" style="justify-content:center;margin-top:14px"><button class="btn gold" id="wvBadge">🏅 我完成 A Wave of Kindness 了</button><button class="btn sky" data-target="champ">下一堂：08 Be a Champion ➜</button></div>
   </div>
+  <div class="card talk-card" id="wvStoryTalkCard">
+    <h2><span class="tag">對話</span>故事對話練習｜Story Talk</h2>
+    <p class="lead">讀完《<span class="en">The Little Wave</span>》，用四個步驟練說話：老師提問 → 你回答 → 老師延伸 → 你再說一次！</p>
+    <div class="prer" data-k="07"></div>
+    <h3 class="tk-h">🅰️ 活動 A｜安迪哥故事提問卡</h3>
+    <p class="tk-sub">點卡片聽問題，先自己回答，再按「💡 示範回答」對對看。</p>
+    <div class="tk-a" id="wvTkA"></div>
+    <h3 class="tk-h">🅱️ 活動 B｜把短句說成完整句</h3>
+    <p class="tk-sub">老師問、你先用短短的話回答，老師幫你說成完整句，最後換你排出完整句再說一次！</p>
+    <div class="tk-b" id="wvTkB"></div>
+    <h3 class="tk-h">🅲 活動 C｜故事重述與創作</h3>
+    <p class="tk-sub">用 <b class="en">First… → Then… → Finally…</b> 把故事排一排、說一說；會了就撤除提示，自己說，或改寫結局！</p>
+    <div class="tk-c" id="wvTkC"></div>
+    <div class="rec" data-rec="talk-07"><span class="lab">🎙️ 我來重述故事</span></div>
+  </div>
 </section>
 
 <!-- CHAMPION 08 -->
@@ -1600,6 +1763,7 @@ table.plan th{background:var(--accl)}
       <button class="btn sm sky" data-target="champ" data-anchor="chChunkCard">🧩 語塊組裝</button>
       <button class="btn sm sky" data-target="champ" data-anchor="chChantCard">🎵 冠軍童謠</button>
       <button class="btn sm sky" data-target="champ" data-anchor="chStoryCard">📖 真正的冠軍</button>
+      <button class="btn sm sky" data-target="champ" data-anchor="chStoryTalkCard">💬 故事對話</button>
       <button class="btn sm sky" data-target="champ" data-anchor="chCertCard">📜 冠軍證書</button>
     </div>
   </div>
@@ -1674,6 +1838,21 @@ table.plan th{background:var(--accl)}
     <table class="chunks" id="chLife"></table>
     <div class="rec" data-rec="champ-story"><span class="lab">🎙️ 我當說書人</span></div>
     <div class="row" style="justify-content:center;margin-top:14px"><button class="btn gold" id="chBadge">🏅 我完成 Be a Champion 了</button><button class="btn sky" data-target="champ" data-anchor="chCertCard">📜 去領冠軍證書 ➜</button></div>
+  </div>
+  <div class="card talk-card" id="chStoryTalkCard">
+    <h2><span class="tag">對話</span>故事對話練習｜Story Talk</h2>
+    <p class="lead">讀完《<span class="en">The Real Champion</span>》，用四個步驟練說話：老師提問 → 你回答 → 老師延伸 → 你再說一次！</p>
+    <div class="prer" data-k="08"></div>
+    <h3 class="tk-h">🅰️ 活動 A｜安迪哥故事提問卡</h3>
+    <p class="tk-sub">點卡片聽問題，先自己回答，再按「💡 示範回答」對對看。</p>
+    <div class="tk-a" id="chTkA"></div>
+    <h3 class="tk-h">🅱️ 活動 B｜把短句說成完整句</h3>
+    <p class="tk-sub">老師問、你先用短短的話回答，老師幫你說成完整句，最後換你排出完整句再說一次！</p>
+    <div class="tk-b" id="chTkB"></div>
+    <h3 class="tk-h">🅲 活動 C｜故事重述與創作</h3>
+    <p class="tk-sub">用 <b class="en">First… → Then… → Finally…</b> 把故事排一排、說一說；會了就撤除提示，自己說，或改寫結局！</p>
+    <div class="tk-c" id="chTkC"></div>
+    <div class="rec" data-rec="talk-08"><span class="lab">🎙️ 我來重述故事</span></div>
   </div>
 
   <div class="card" id="chCertCard">
@@ -2248,11 +2427,11 @@ var kPack=null,kPackP=null,kBins={},kUrls={};
 function kLoadPack(){
   if(kPackP)return kPackP;
   if(!window.fetch){kPackP={then:function(f){f(false);}};return kPackP;}
-  kPackP=fetch("kokoro/pack.json?v=7").then(function(r){return r.ok?r.json():null;}).then(function(j){kPack=j||false;return kPack;},function(){kPack=false;return false;});
+  kPackP=fetch("kokoro/pack.json?v=8").then(function(r){return r.ok?r.json():null;}).then(function(j){kPack=j||false;return kPack;},function(){kPack=false;return false;});
   return kPackP;
 }
 function kBin(g){
-  if(!kBins[g])kBins[g]=fetch("kokoro/pk_"+g+".mp3?v=7").then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).catch(function(e){delete kBins[g];throw e;});
+  if(!kBins[g])kBins[g]=fetch("kokoro/pk_"+g+".mp3?v=8").then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).catch(function(e){delete kBins[g];throw e;});
   return kBins[g];
 }
 function kSrc(nm,cb){
@@ -3619,6 +3798,7 @@ window.FE_allTexts=function(){var o=[];function a(t){o.push(String(t).replace(/[
   motto.forEach(function(m){a(m[0]);});
   themes.forEach(function(t){t[3].forEach(function(w){a(w[0]);});a(t[4]);});
   ["One small wave.","Thousands of hearts.","Endless hope."].forEach(a);
+  if(window.FE_TALK)Object.keys(FE_TALK).forEach(function(k){var T=FE_TALK[k];T.A.forEach(function(q){a(q[0]);a(q[2]);});T.B.forEach(function(x){a(x[0]);a(x[1]);a("Yes! "+x[2]);a(x[2]);});T.C.forEach(function(c){a(c[1]);a(c[0]+" "+c[1]);});});
   sb.forEach(function(x){a(x.w);});
   ladder.forEach(function(r){r.forEach(a);});
   cb.forEach(function(q){a(q.ans.join(" "));q.pieces.forEach(function(p){a(p.replace(".",""));});});
@@ -4151,6 +4331,93 @@ var ST={};
 });
 window.ST=ST;
 
+
+/* ================= v25 故事對話練習 Story Talk ================= */
+(function(){
+var TALK={"01": {"pre": "st", "title": "One More Try", "A": [["What can you see?", "你看到什麼？", "I can see a football and two Andys.", "我看到一顆足球和兩位安迪哥。"], ["Who drops the ball?", "誰把球掉了？", "Little Andy drops the ball.", "小安迪哥把球掉了。"], ["Why does Little Andy smile?", "小安迪哥為什麼笑了？", "He smiles because he catches the ball.", "因為他接到球了，所以他笑了。"], ["What can you do when you make a mistake?", "犯錯時你可以怎麼做？", "I can take a deep breath and try again.", "我可以深呼吸，再試一次。"]], "B": [["What is Big Andy doing?", "Passing.", "Big Andy is passing the ball.", "大安迪哥正在傳球。"], ["What happens to the ball?", "He drops it.", "Little Andy drops the ball.", "小安迪哥把球掉了。"], ["How does Little Andy feel at the end?", "Happy.", "Little Andy feels happy because he catches it.", "小安迪哥很開心，因為他接到球了。"]], "C": [["First,", "Little Andy drops the ball.", "小安迪哥把球掉了。"], ["Then,", "he takes a deep breath and tries again.", "他深呼吸，再試一次。"], ["Finally,", "he catches the ball and smiles.", "他接到球，笑了。"]]}, "02": {"pre": "g", "title": "Where Are My Cleats?", "A": [["What can you see?", "你看到什麼？", "I can see a helmet, pads, and gloves.", "我看到頭盔、護具和手套。"], ["Who can't find his cleats?", "誰找不到釘鞋？", "Little Andy can't find his cleats.", "小安迪哥找不到他的釘鞋。"], ["Why does Little Andy need cleats?", "小安迪哥為什麼需要釘鞋？", "Cleats help him run on the grass.", "釘鞋幫助他在草地上跑。"], ["What do you need before you play?", "玩之前你需要準備什麼？", "I need my shoes and a water bottle.", "我需要我的鞋子和水壺。"]], "B": [["What is Little Andy doing?", "Putting on his helmet.", "Little Andy is putting on his helmet.", "小安迪哥正在戴頭盔。"], ["Where are the cleats?", "Under the bench.", "The cleats are under the bench.", "釘鞋在長椅下面。"], ["What does Big Andy say?", "Safety first.", "Big Andy says, “Safety first!”", "大安迪哥說：安全第一！"]], "C": [["First,", "Little Andy puts on his helmet, pads, and gloves.", "小安迪哥戴上頭盔、護具和手套。"], ["Then,", "he finds his cleats under the bench.", "他在長椅下找到釘鞋。"], ["Finally,", "he ties his cleats and says, “I’m ready!”", "他綁好釘鞋，說：我準備好了！"]]}, "03": {"pre": "fd", "title": "Little Andy Finds the End Zone", "A": [["What can you see?", "你看到什麼？", "I can see a big field with white lines.", "我看到一個有白線的大球場。"], ["How many yards is each line?", "每條線是幾碼？", "Each line is ten yards.", "每條線是十碼。"], ["Why does Big Andy clap?", "大安迪哥為什麼拍手？", "He claps because Little Andy finds the end zone.", "因為小安迪哥找到達陣區，所以他拍手。"], ["Where do you like to run and play?", "你喜歡在哪裡跑跑玩玩？", "I like to run and play in the park.", "我喜歡在公園裡跑跑玩玩。"]], "B": [["What is Little Andy doing?", "Running.", "Little Andy is running toward the end zone.", "小安迪哥正朝達陣區跑去。"], ["What does he see?", "The goal post.", "He sees the goal post.", "他看到球門柱。"], ["What does he say in the end zone?", "Touchdown!", "He runs into the end zone and says, “Touchdown!”", "他跑進達陣區，大喊：達陣！"]], "C": [["First,", "Little Andy runs onto the big field.", "小安迪哥跑進大球場。"], ["Then,", "he learns that each line is ten yards.", "他知道了每條線是十碼。"], ["Finally,", "he runs into the end zone and scores a touchdown.", "他跑進達陣區，得分達陣。"]]}, "04": {"pre": "tm", "title": "Welcome to the Team", "A": [["What can you see?", "你看到什麼？", "I can see a coach and three players.", "我看到一位教練和三位球員。"], ["Who is the quarterback?", "誰是四分衛？", "Mia is the quarterback.", "米亞是四分衛。"], ["Why does Little Andy feel shy?", "小安迪哥為什麼害羞？", "He feels shy because the team is new to him.", "因為球隊對他來說是新的，所以他害羞。"], ["How can you help a new friend?", "你可以怎麼幫助新朋友？", "I can say hi and play with a new friend.", "我可以打招呼，和新朋友一起玩。"]], "B": [["Who is Leo?", "A receiver.", "Leo is a receiver on the team.", "里歐是隊上的接球員。"], ["What does Little Andy do?", "Blocks.", "Little Andy blocks for his team.", "小安迪哥幫球隊擋人。"], ["What does everyone say?", "Welcome!", "Everyone says, “Welcome to the team!”", "大家說：歡迎加入球隊！"]], "C": [["First,", "Little Andy joins a new team and feels shy.", "小安迪哥加入新球隊，覺得害羞。"], ["Then,", "he meets Mia and Leo.", "他認識了米亞和里歐。"], ["Finally,", "they score a touchdown and welcome him to the team.", "他們達陣，歡迎他加入球隊。"]]}, "05": {"pre": "hd", "title": "The Best Plan", "A": [["What can you see?", "你看到什麼？", "I can see the team in a huddle.", "我看到球隊圍成一圈。"], ["Who has an idea?", "誰有點子？", "Mia and Leo have ideas.", "米亞和里歐有點子。"], ["Why do they score a touchdown?", "他們為什麼能達陣？", "They score because they work together.", "因為他們一起合作，所以達陣了。"], ["How can you work with your friends?", "你可以怎麼和朋友合作？", "I can listen to my friends and share ideas.", "我可以聽朋友說話，也分享點子。"]], "B": [["What does Big Andy say?", "Huddle up!", "Big Andy says, “Huddle up!”", "大安迪哥說：圍成一圈！"], ["What does the team make?", "A plan.", "The team makes a plan together.", "球隊一起訂了一個計畫。"], ["How do they play?", "Together.", "They help each other and trust each other.", "他們互相幫忙，也互相信任。"]], "C": [["First,", "the team is losing and everyone is sad.", "球隊落後，大家都很難過。"], ["Then,", "they huddle up and put their ideas together.", "他們圍成一圈，把點子放在一起。"], ["Finally,", "they score a touchdown together.", "他們一起達陣了。"]]}, "06": {"pre": "td", "title": "Good Game!", "A": [["What can you see?", "你看到什麼？", "I can see two teams shaking hands.", "我看到兩隊在握手。"], ["What is the score at the end?", "最後比數是多少？", "The score is nineteen to fourteen.", "比數是十九比十四。"], ["Why does Little Andy shake hands?", "小安迪哥為什麼去握手？", "He shakes hands because he wants to be kind.", "因為他想要友善待人，所以他去握手。"], ["What can you say after a game?", "比賽後你可以說什麼？", "I can say, “Good game!”", "我可以說：打得好！"]], "B": [["Who catches the ball?", "Leo.", "Leo catches the ball and scores.", "里歐接到球，得分了。"], ["Who wins?", "Little Andy's team.", "Little Andy's team wins the game.", "小安迪哥的球隊贏了比賽。"], ["What does Little Andy say?", "Good game!", "Little Andy says, “Good game!”", "小安迪哥對另一隊說：打得好！"]], "C": [["First,", "the score is thirteen to fourteen.", "比數是十三比十四。"], ["Then,", "Mia throws and Leo catches for a touchdown.", "米亞傳球，里歐接球達陣。"], ["Finally,", "Little Andy says “Good game!” and shakes hands.", "小安迪哥說打得好，還去握手。"]]}, "07": {"pre": "wv", "title": "The Little Wave", "A": [["What can you see?", "你看到什麼？", "I can see a stadium and a hospital.", "我看到一座球場和一間醫院。"], ["Who is waving?", "誰在揮手？", "Everyone in the stadium is waving.", "球場裡的每個人都在揮手。"], ["Why are they waving?", "他們為什麼揮手？", "They wave to give the children hope.", "他們揮手，給孩子們希望。"], ["How can we show kindness?", "我們可以怎麼表現善意？", "We can smile, wave, and help others.", "我們可以微笑、揮手、幫助別人。"]], "B": [["What is Little Andy doing?", "Waving.", "Little Andy is waving to the girl.", "小安迪哥正在向女孩揮手。"], ["Who is at the window?", "A girl.", "A girl is waving at the window.", "一個女孩在窗邊揮手。"], ["How does the girl feel?", "Happy.", "The girl feels happy and smiles.", "女孩很開心，笑了。"]], "C": [["First,", "Little Andy goes to a big football game.", "小安迪哥去看一場大型美式足球賽。"], ["Then,", "everyone waves to the children in the hospital.", "大家向醫院裡的孩子揮手。"], ["Finally,", "Little Andy waves to a girl, and she smiles.", "小安迪哥向一個女孩揮手，她笑了。"]]}, "08": {"pre": "ch", "title": "The Real Champion", "A": [["What can you see?", "你看到什麼？", "I can see children running a race.", "我看到孩子們在賽跑。"], ["Who falls down?", "誰跌倒了？", "Leo falls down.", "里歐跌倒了。"], ["Why does Little Andy get a medal?", "小安迪哥為什麼得到獎牌？", "He gets a medal because he is kind.", "因為他很善良，所以得到獎牌。"], ["What makes a true champion?", "怎樣才是真正的冠軍？", "A true champion is brave and kind.", "真正的冠軍勇敢又善良。"]], "B": [["What is Little Andy doing?", "Running.", "Little Andy is running in the big race.", "小安迪哥正在參加大賽跑。"], ["What does Little Andy do for Leo?", "Helps him.", "Little Andy stops and helps Leo get up.", "小安迪哥停下來，扶里歐站起來。"], ["What does the medal say?", "Champion of Kindness.", "The medal says, “Champion of Kindness.”", "獎牌上寫著：善良冠軍。"]], "C": [["First,", "Little Andy runs in the big race.", "小安迪哥參加大賽跑。"], ["Then,", "Leo falls down, and Little Andy helps him.", "里歐跌倒了，小安迪哥幫助他。"], ["Finally,", "Little Andy gets a medal for kindness.", "小安迪哥因為善良得到一面獎牌。"]]}};
+var PRER=[["教師提問","Prompt","引導孩子觀察、思考與表達"],["學生回應","Respond","用自己的語言說出理解"],["教師延伸","Expand","補充詞彙、句型與知識"],["學生再表達","Repeat","運用新語言重新組織內容"]];
+var TY=["觀察","事實","推論","延伸"];
+var tk=store.get("talk",{});function save(){store.set("talk",tk);}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function sb2(t,lab){var b=el("button","btn sm ghost",lab||"🔊");b.type="button";b.addEventListener("click",function(e){e.stopPropagation();speak(t);});return b;}
+Object.keys(TALK).forEach(function(k){
+  var T=TALK[k],px=T.pre,card=$(px+"StoryTalkCard");if(!card)return;var st=tk[k]||(tk[k]={});
+  var prer=card.querySelector(".prer");
+  PRER.forEach(function(x,i){prer.appendChild(el("div","","<b>"+x[0]+" <i class='en'>"+x[1]+"</i></b><small>"+x[2]+"</small>"));});
+  function hl(i){[].forEach.call(prer.children,function(d,j){d.classList.toggle("on",j===i);});}
+  /* A */
+  var A=$(px+"TkA");
+  T.A.forEach(function(q,i){
+    var c=el("div","tka t"+i);c.appendChild(el("span","ty",TY[i]));
+    var qq=el("div","q en");qq.appendChild(spkBtn(q[0]));qq.appendChild(el("span","",esc(q[0])));c.appendChild(qq);
+    c.appendChild(el("div","zh",esc(q[1])));
+    var ans=el("div","ans");ans.hidden=true;ans.innerHTML="<b class='en'>"+esc(q[2])+"</b><div class='zh'>"+esc(q[3])+"</div>";ans.appendChild(sb2(q[2],"🔊 聽示範"));
+    var shw=el("button","btn sm gold shw","💡 示範回答");shw.type="button";
+    shw.addEventListener("click",function(e){e.stopPropagation();ans.hidden=!ans.hidden;shw.textContent=ans.hidden?"💡 示範回答":"🙈 收起來";if(!ans.hidden){speak(q[2]);st["a"+i]=1;save();check();}});
+    c.addEventListener("click",function(){speak(q[0]);});
+    c.appendChild(shw);c.appendChild(ans);A.appendChild(c);});
+  /* B */
+  var B=$(px+"TkB"),bi=0,tabs=el("div","tkb-tabs"),stage=el("div","");B.appendChild(tabs);B.appendChild(stage);
+  function bTabs(){tabs.innerHTML="";T.B.forEach(function(x,i){var b=el("button",(i===bi?"on ":"")+(st["b"+i]?"ok":""),"句子 "+(i+1));b.type="button";b.addEventListener("click",function(){bi=i;bRender(0);});tabs.appendChild(b);});}
+  function line(cls,who,en,zh){var l=el("div","tkb-line "+cls);l.appendChild(el("span","who",who));var sy=el("div","say");var r=el("div","");r.style.cssText="display:flex;gap:6px;align-items:center";r.appendChild(spkBtn(en));r.appendChild(el("b","en",esc(en)));sy.appendChild(r);if(zh)sy.appendChild(el("small","",esc(zh)));l.appendChild(sy);return l;}
+  function bRender(step){bTabs();var x=T.B[bi];stage.innerHTML="";hl(Math.min(step,3));
+    stage.appendChild(line("t","🧑‍🏫 教師 Prompt",x[0]));
+    if(step>=1)stage.appendChild(line("s","🙋 學生 Respond",x[1]));
+    if(step>=2)stage.appendChild(line("t","🧑‍🏫 教師 Expand","Yes! "+x[2],x[3]));
+    if(step>=3){
+      var l=el("div","tkb-line s");l.appendChild(el("span","who","🙋 學生 Repeat"));var sy=el("div","say");
+      sy.appendChild(el("small","","點下面的字卡，排出完整句，再大聲說一次！"));
+      var words=x[2].split(" "),build=el("div","tk-build"),tiles=el("div","tk-tiles"),picked=[];
+      function draw(){build.innerHTML="";build.className="tk-build";picked.forEach(function(ix,j){var b=el("button","en",esc(words[ix]));b.type="button";b.addEventListener("click",function(){picked.splice(j,1);draw();});build.appendChild(b);});
+        [].forEach.call(tiles.children,function(t){t.disabled=picked.indexOf(+t.getAttribute("data-i"))>-1;});
+        if(picked.length===words.length){var ok=picked.map(function(i){return words[i];}).join(" ")===x[2];
+          if(ok){build.classList.add("good");speak(x[2]);st["b"+bi]=1;save();bTabs();toast("⭐ 完整句完成！");confetti();check();
+            var nx=el("div","row");nx.style.cssText="justify-content:center;margin-top:8px";
+            if(bi<T.B.length-1){var nb=el("button","btn sky sm","下一句 ➜");nb.type="button";nb.addEventListener("click",function(){bi++;bRender(0);});nx.appendChild(nb);}
+            sy.appendChild(nx);}
+          else{build.classList.add("bad");toast("順序再想想看～");}}}
+      shuf(words.map(function(w,i){return i;})).forEach(function(i){var t=el("button","en",esc(words[i]));t.type="button";t.setAttribute("data-i",i);t.addEventListener("click",function(){if(picked.indexOf(i)>-1)return;picked.push(i);draw();});tiles.appendChild(t);});
+      sy.appendChild(build);sy.appendChild(tiles);l.appendChild(sy);stage.appendChild(l);draw();}
+    if(step<3){var r=el("div","row");r.style.cssText="justify-content:center;margin-top:8px";
+      var nb=el("button","btn gold sm",["🙋 換我回答","🧑‍🏫 老師幫我說完整","🔁 換我再說一次"][step]);nb.type="button";
+      nb.addEventListener("click",function(){bRender(step+1);var x2=T.B[bi];speak(step===0?x2[1]:step===1?"Yes! "+x2[2]:x2[2]);});
+      r.appendChild(nb);stage.appendChild(r);}
+  }
+  B.addEventListener("click",function(e){},false);bRender(0);
+  var bh=card.querySelectorAll(".tk-h")[1];
+  /* C */
+  var C=$(px+"TkC");
+  function full(i){return T.C[i][0]+" "+T.C[i][1];}
+  function cRender(){C.innerHTML="";C.classList.remove("hidecue");var slots=el("div","tk-slots"),pool=el("div","tk-pool"),fill=[null,null,null];
+    var msg=el("p","tk-sub","① 把三張故事卡依照順序點進 <b class='en'>First / Then / Finally</b>：");C.appendChild(msg);
+    var se=T.C.map(function(c,i){var sl=el("div","tk-slot");sl.appendChild(el("span","cue en",c[0]));var tx=el("span","tx","");sl.appendChild(tx);
+      sl.addEventListener("click",function(){if(sl.classList.contains("right"))return;if(fill[i]!=null){fill[i]=null;paint();}});slots.appendChild(sl);return {sl:sl,tx:tx};});
+    var order=shuf([0,1,2]);if(order.join()==="0,1,2")order=[1,2,0];
+    var pb=order.map(function(j){var cap=T.C[j][1];var b=el("button","en",esc(cap.charAt(0).toUpperCase()+cap.slice(1))+"<br><small style='color:var(--muted)'>"+esc(T.C[j][2])+"</small>");b.type="button";
+      b.addEventListener("click",function(){var e=fill.indexOf(null);if(e<0)return;fill[e]=j;speak(cap);paint();});pool.appendChild(b);return {b:b,j:j};});
+    function paint(){se.forEach(function(o,i){var j=fill[i];o.sl.className="tk-slot"+(j!=null?" fill":"");o.tx.innerHTML=j==null?"<span style='color:#b197fc'>點下面的卡片放進來</span>":"<b class='en'>"+esc(T.C[j][1])+"</b><small>"+esc(T.C[j][2])+"</small>";});
+      pb.forEach(function(o){o.b.disabled=fill.indexOf(o.j)>-1;});
+      if(fill.indexOf(null)<0){var ok=fill.join()==="0,1,2";
+        se.forEach(function(o,i){o.sl.classList.add(fill[i]===i?"right":"wrong");});
+        if(ok)done();else{toast("有些順序不對，點紅色的格子拿回來再排～");}}}
+    function done(){pool.remove();msg.innerHTML="② 排好了！跟著提示說一遍完整的故事：";st.c=1;save();check();toast("🎉 故事排好了！");confetti();
+      se.forEach(function(o,i){o.sl.insertBefore(spkBtn(full(i)),o.tx);});
+      var r=el("div","row");r.style.cssText="justify-content:center;flex-wrap:wrap;gap:8px;margin-top:8px";
+      var pl=el("button","btn gold sm","▶️ 聽完整重述");pl.type="button";pl.addEventListener("click",function(){var i=0;stopSpeak();(function n(){if(i>2)return;speak(full(i),{queue:true,onend:function(){i++;n();}});})();});
+      var hc=el("button","btn sky sm","🙈 撤除提示，自己說");hc.type="button";hc.addEventListener("click",function(){var on=C.classList.toggle("hidecue");hc.textContent=on?"👀 顯示提示":"🙈 撤除提示，自己說";if(on)toast("只看 First / Then / Finally，自己把故事說出來！");});
+      var ag=el("button","btn ghost sm","🔄 重排一次");ag.type="button";ag.addEventListener("click",cRender);
+      r.appendChild(pl);r.appendChild(hc);r.appendChild(ag);C.appendChild(r);
+      var en=el("div","tk-end");en.appendChild(el("p","tk-sub","③ ✏️ 改寫故事結局：如果故事最後不一樣，會發生什麼事？用 <b class='en'>Finally, …</b> 寫寫看！"));
+      var ta=document.createElement("textarea");ta.placeholder="Finally, ...";ta.value=st.end||"";ta.addEventListener("input",function(){st.end=ta.value;save();});en.appendChild(ta);
+      var er=el("div","row");er.style.cssText="gap:8px;margin-top:6px";var rd=el("button","btn sm ghost","🔊 唸我寫的結局");rd.type="button";
+      rd.addEventListener("click",function(){var t=ta.value.trim();if(!t){toast("先寫一句 Finally, … 吧！");return;}ttsSpeak(t,{});});er.appendChild(rd);en.appendChild(er);C.appendChild(en);}
+    C.appendChild(slots);C.appendChild(pool);paint();}
+  cRender();
+  function check(){var a=0;for(var i=0;i<4;i++)if(st["a"+i])a++;var b=0;for(i=0;i<3;i++)if(st["b"+i])b++;
+    if(a===4&&b===3&&st.c&&!st.all){st.all=1;save();markTask("game");toast("🏅 故事對話練習全部完成！");}}
+});
+window.FE_TALK=TALK;
+})();
 /* ================= 整合：國小互動學習單內容 ================= */
 var FX={"uo": [{"id": "ch1", "title": "美式足球是什麼？", "emoji": "🏈", "zh": ["美式足球的球是橢圓形的，兩頭尖尖的，和圓圓的足球不一樣喔！球員用手抱著球跑，也可以把球丟給隊友。", "一場比賽有兩支隊伍，每隊同時上場 11 個人。球員戴著硬硬的頭盔和護具，保護自己不受傷。", "抱球的人要往前跑，對手會想辦法攔住他。隊友們要互相幫忙，才能把球送到最前面得分！"], "sentences": [{"en": "The ball is not round.", "zh": "這顆球不是圓的。"}, {"en": "I can throw the ball.", "zh": "我可以丟球。"}, {"en": "He can catch the ball.", "zh": "他可以接球。"}, {"en": "We run with the ball.", "zh": "我們抱著球跑。"}, {"en": "My helmet keeps me safe.", "zh": "我的頭盔保護我。"}]}, {"id": "ch2", "title": "球場和得分", "emoji": "🥅", "zh": ["球場是一條長長的草地，上面畫了很多白線。球場的兩端叫做「達陣區」，把球帶進對手的達陣區，就叫做 touchdown（達陣），可以得到 6 分，是最高的分數！", "達陣之後，還可以再踢一球，踢進球門再加 1 分。如果離達陣區還很遠，也可以直接踢球進球門，這叫做 field goal（射門得分），得到 3 分。", "進攻的隊伍有 4 次機會，要往前推進 10 碼（大約 9 公尺）。成功了，就再得到新的 4 次機會。如果犯規，裁判會吹哨，隊伍要往後退一點。"], "sentences": [{"en": "Touchdown! Six points!", "zh": "達陣！得六分！"}, {"en": "Kick the ball through the goal.", "zh": "把球踢進球門。"}, {"en": "We need ten yards.", "zh": "我們需要前進十碼。"}, {"en": "The field is green and long.", "zh": "球場又綠又長。"}, {"en": "Do not break the rules.", "zh": "不要犯規。"}]}, {"id": "ch3", "title": "團隊合作最重要", "emoji": "🤝", "zh": ["美式足球不是一個人的比賽。傳球的人、接球的人、保護隊友的人，每一個人都很重要。", "教練會教大家戰術，也會鼓勵大家。比賽前要練習很多次，跌倒了就站起來，再試一次。", "贏了要謝謝隊友，輸了也不要哭太久。記住：不放棄的隊伍，才是最厲害的隊伍！"], "sentences": [{"en": "We are one team.", "zh": "我們是同一支隊伍。"}, {"en": "My coach helps me.", "zh": "我的教練幫助我。"}, {"en": "We practice every day.", "zh": "我們每天練習。"}, {"en": "Fall down, get up, try again.", "zh": "跌倒，站起來，再試一次。"}, {"en": "Thank you, my friends!", "zh": "謝謝你們，我的朋友！"}]}], "qp": [{"id": "mahomes", "name": "Patrick Mahomes", "role": "四分衛（傳球手）", "team": "堪薩斯城酋長隊 Chiefs", "color": "#d62828", "emoji": "⭐", "zh": "Mahomes 是酋長隊的四分衛，負責把球傳給隊友。他傳球又遠又準，跑起來也很快，常常帶領隊伍贏得冠軍。他的隊服是紅色和金色的。", "sentences": [{"en": "Mahomes can throw far.", "zh": "Mahomes 可以傳得很遠。"}, {"en": "He runs very fast.", "zh": "他跑得非常快。"}, {"en": "His team is the Chiefs.", "zh": "他的隊伍是酋長隊。"}]}, {"id": "burrow", "name": "Joe Burrow", "role": "四分衛（傳球手）", "team": "辛辛那提猛虎隊 Bengals", "color": "#f97316", "emoji": "🐯", "zh": "Burrow 是猛虎隊的四分衛。比賽很緊張的時候，他還是很冷靜，慢慢想辦法。他很勇敢，也很相信自己的隊友。", "sentences": [{"en": "Burrow is calm and brave.", "zh": "Burrow 冷靜又勇敢。"}, {"en": "He trusts his team.", "zh": "他相信他的隊伍。"}, {"en": "His team is the Bengals.", "zh": "他的隊伍是猛虎隊。"}]}, {"id": "reid", "name": "Andy Reid", "role": "總教練", "team": "堪薩斯城酋長隊 Chiefs", "color": "#b45309", "emoji": "🧢", "zh": "Andy Reid 是酋長隊的教練。他不用上場跑，但他要想戰術、教球員。他像一位溫暖的老師，常常鼓勵球員：「慢慢來，你可以的！」", "sentences": [{"en": "Coach Reid has good plans.", "zh": "Reid 教練有好計畫。"}, {"en": "He is kind to his players.", "zh": "他對球員很親切。"}, {"en": "Listen and learn.", "zh": "仔細聽，好好學。"}]}], "De": [{"id": "g1", "en": "We never give up.", "zh": "我們永不放棄。", "note": "never 是「永遠不」，give up 是「放棄」。"}, {"id": "g2", "en": "We can do it together.", "zh": "我們一起做得到。", "note": "together 是「一起」。"}, {"id": "g3", "en": "Practice makes us better.", "zh": "練習讓我們更厲害。", "note": "better 是「更好」。"}, {"id": "g4", "en": "Be brave and try again.", "zh": "勇敢一點，再試一次。", "note": "try again 是「再試一次」。"}, {"id": "g5", "en": "Help your teammates.", "zh": "幫助你的隊友。", "note": "teammate 是「隊友」。"}, {"id": "g6", "en": "One team, one dream.", "zh": "一支隊伍，一個夢想。", "note": "dream 是「夢想」。"}, {"id": "g7", "en": "Run fast and have fun.", "zh": "快快跑，玩得開心。", "note": "have fun 是「玩得開心」。"}, {"id": "g8", "en": "Every player is important.", "zh": "每個球員都很重要。", "note": "important 是「重要的」。"}, {"id": "g9", "en": "Listen to your coach.", "zh": "聽教練的話。", "note": "listen to 是「聽……說」。"}, {"id": "g10", "en": "Play hard and play fair.", "zh": "努力比賽，公平比賽。", "note": "fair 是「公平的」。"}, {"id": "g11", "en": "Pass the ball to your friend.", "zh": "把球傳給你的朋友。", "note": "pass 是「傳球」。"}, {"id": "g12", "en": "Win or lose, we learn.", "zh": "不管輸贏，我們都學到東西。", "note": "lose 是「輸」，learn 是「學習」。"}], "so": [{"id": "w1", "word": "ball", "zh": "球", "example": "This is my ball.", "exampleZh": "這是我的球。", "emoji": "🏈"}, {"id": "w2", "word": "team", "zh": "隊伍", "example": "We are a team.", "exampleZh": "我們是一支隊伍。", "emoji": "👥"}, {"id": "w3", "word": "player", "zh": "球員", "example": "He is a good player.", "exampleZh": "他是好球員。", "emoji": "🏃"}, {"id": "w4", "word": "coach", "zh": "教練", "example": "My coach is kind.", "exampleZh": "我的教練很親切。", "emoji": "🧢"}, {"id": "w5", "word": "run", "zh": "跑", "example": "Run, run, run!", "exampleZh": "跑，跑，跑！", "emoji": "💨"}, {"id": "w6", "word": "throw", "zh": "丟、傳球", "example": "Throw the ball to me.", "exampleZh": "把球丟給我。", "emoji": "🤾"}, {"id": "w7", "word": "catch", "zh": "接球", "example": "Catch the ball!", "exampleZh": "接住球！", "emoji": "🧤"}, {"id": "w8", "word": "kick", "zh": "踢", "example": "Kick the ball high.", "exampleZh": "把球踢高。", "emoji": "🦵"}, {"id": "w9", "word": "helmet", "zh": "頭盔", "example": "Wear your helmet.", "exampleZh": "戴上你的頭盔。", "emoji": "⛑️"}, {"id": "w10", "word": "field", "zh": "球場", "example": "The field is green.", "exampleZh": "球場是綠色的。", "emoji": "🌿"}, {"id": "w11", "word": "touchdown", "zh": "達陣得分", "example": "Touchdown! We win!", "exampleZh": "達陣！我們贏了！", "emoji": "🎉"}, {"id": "w12", "word": "score", "zh": "得分", "example": "We score six points.", "exampleZh": "我們得到六分。", "emoji": "🔢"}, {"id": "w13", "word": "win", "zh": "贏", "example": "We want to win.", "exampleZh": "我們想要贏。", "emoji": "🏆"}, {"id": "w14", "word": "brave", "zh": "勇敢的", "example": "You are brave.", "exampleZh": "你很勇敢。", "emoji": "🦁"}, {"id": "w15", "word": "strong", "zh": "強壯的", "example": "He is strong.", "exampleZh": "他很強壯。", "emoji": "💪"}, {"id": "w16", "word": "practice", "zh": "練習", "example": "Practice every day.", "exampleZh": "每天練習。", "emoji": "📅"}], "Gp": [{"id": "p1", "original": "We never give up.", "originalZh": "我們永不放棄。", "guide": "同一句話，可以換個方式說，意思一樣！", "variants": [{"en": "We do not give up.", "zh": "我們不放棄。", "point": "never 換成 do not，意思很接近。"}, {"en": "We keep going.", "zh": "我們繼續往前。", "point": "keep going 是「繼續前進」。"}, {"en": "We try and try again.", "zh": "我們一試再試。", "point": "try again 是「再試一次」。"}]}, {"id": "p2", "original": "He runs very fast.", "originalZh": "他跑得非常快。", "guide": "fast 是「快」，還有別的說法喔。", "variants": [{"en": "He is a fast runner.", "zh": "他是跑很快的人。", "point": "runner 是「跑步的人」。"}, {"en": "He runs like the wind.", "zh": "他跑得像風一樣。", "point": "like the wind，像風一樣快！"}, {"en": "He is quick.", "zh": "他動作很快。", "point": "quick 也是「快的」。"}]}, {"id": "p3", "original": "Help your teammates.", "originalZh": "幫助你的隊友。", "guide": "help 可以換成別的說法。", "variants": [{"en": "Be kind to your teammates.", "zh": "對隊友親切一點。", "point": "be kind to 是「對……親切」。"}, {"en": "Work with your teammates.", "zh": "和隊友一起合作。", "point": "work with 是「一起合作」。"}, {"en": "Cheer for your teammates.", "zh": "為隊友加油。", "point": "cheer for 是「為……加油」。"}]}, {"id": "p4", "original": "Practice makes us better.", "originalZh": "練習讓我們更厲害。", "guide": "說「多練習就會進步」，還可以這樣說。", "variants": [{"en": "Practice every day.", "zh": "每天練習。", "point": "最簡單的說法！"}, {"en": "The more we practice, the better we get.", "zh": "我們練習越多，就越厲害。", "point": "the more… the better…，越多越好。"}, {"en": "Keep practicing!", "zh": "繼續練習！", "point": "keep + 動詞 ing，是「繼續做」。"}]}, {"id": "p5", "original": "We can do it together.", "originalZh": "我們一起做得到。", "guide": "鼓勵隊友，還可以這樣說。", "variants": [{"en": "Together, we are strong.", "zh": "在一起，我們很強。", "point": "把 together 放句首也可以。"}, {"en": "We can win as a team.", "zh": "我們以團隊贏得比賽。", "point": "as a team 是「以團隊的方式」。"}, {"en": "Let's do it!", "zh": "我們來做吧！", "point": "Let's 是「我們一起……吧」。"}]}], "Dp": [{"id": "s1", "category": "換主詞", "title": "___ can throw the ball.", "guide": "換主詞，主角就換人了！照順序點點看：I → You → She → He → It → We → You → They → Someone → No one → Everyone。can 後面的動詞都不用加 s。", "options": [{"word": "I", "wordZh": "我", "sentence": "I can throw the ball.", "zh": "我會丟球。", "note": "主詞是 I，can + throw，不加 s。"}, {"word": "You", "wordZh": "你", "sentence": "You can throw the ball.", "zh": "你會丟球。", "note": "You 是「你」（一個人）。can + throw，不加 s。"}, {"word": "She", "wordZh": "她", "sentence": "She can throw the ball.", "zh": "她會丟球。", "note": "主詞是 She，can 後面還是不加 s。"}, {"word": "He", "wordZh": "他", "sentence": "He can throw the ball.", "zh": "他會丟球。", "note": "主詞是 He，can 後面還是不加 s。"}, {"word": "It", "wordZh": "它", "sentence": "It can throw the ball.", "zh": "它會丟球。", "note": "It 是「它」，指東西或動物，例如會丟球的機器人。"}, {"word": "We", "wordZh": "我們", "sentence": "We can throw the ball.", "zh": "我們會丟球。", "note": "We 是「我們」。can + throw，不加 s。"}, {"word": "You", "wordZh": "你們", "sentence": "You can throw the ball.", "zh": "你們會丟球。", "note": "You 也可以是「你們」（很多人），英文長得一樣喔！"}, {"word": "They", "wordZh": "他們", "sentence": "They can throw the ball.", "zh": "他們會丟球。", "note": "They 是「他們」。can + throw，不加 s。"}, {"word": "Someone", "wordZh": "有些人", "sentence": "Someone can throw the ball.", "zh": "有人會丟球。", "note": "Someone 是「有人、某個人」。"}, {"word": "No one", "wordZh": "沒有人", "sentence": "No one can throw the ball.", "zh": "沒有人會丟球。", "note": "No one 是「沒有人」，意思完全相反！"}, {"word": "Everyone", "wordZh": "所有人", "sentence": "Everyone can throw the ball.", "zh": "所有人都會丟球。", "note": "Everyone 是「所有人、每個人」。"}]}, {"id": "s2", "category": "換形容詞", "title": "The player is ___.", "guide": "換形容詞，球員的樣子就變了！", "options": [{"word": "brave", "wordZh": "勇敢的", "sentence": "The player is brave.", "zh": "這個球員很勇敢。", "note": "brave 是「勇敢的」。"}, {"word": "strong", "wordZh": "強壯的", "sentence": "The player is strong.", "zh": "這個球員很強壯。", "note": "strong 是「強壯的」。"}, {"word": "fast", "wordZh": "快的", "sentence": "The player is fast.", "zh": "這個球員很快。", "note": "fast 是「快的」。"}, {"word": "kind", "wordZh": "親切的", "sentence": "The player is kind.", "zh": "這個球員很親切。", "note": "kind 是「親切的」。"}, {"word": "happy", "wordZh": "開心的", "sentence": "The player is happy.", "zh": "這個球員很開心。", "note": "happy 是「開心的」。"}, {"word": "tired", "wordZh": "累的", "sentence": "The player is tired.", "zh": "這個球員很累。", "note": "tired 是「累的」，跑完比賽會累！"}]}, {"id": "s3", "category": "換動詞", "title": "He ___ the ball.", "guide": "換動詞，動作就變了！主詞是 He，動詞要加 s。", "options": [{"word": "throws", "wordZh": "丟", "sentence": "He throws the ball.", "zh": "他丟球。", "note": "throw 加 s 變 throws。"}, {"word": "catches", "wordZh": "接", "sentence": "He catches the ball.", "zh": "他接球。", "note": "catch 加 es 變 catches。"}, {"word": "kicks", "wordZh": "踢", "sentence": "He kicks the ball.", "zh": "他踢球。", "note": "kick 加 s 變 kicks。"}, {"word": "holds", "wordZh": "抱著", "sentence": "He holds the ball.", "zh": "他抱著球。", "note": "hold 加 s 變 holds。"}, {"word": "passes", "wordZh": "傳", "sentence": "He passes the ball.", "zh": "他傳球。", "note": "pass 加 es 變 passes。"}]}], "de": [{"id": "q1", "q": "美式足球的球是什麼形狀？", "options": ["圓圓的", "橢圓形的，兩頭尖尖的", "方方的"], "answer": 1, "explain": "美式足球的球是橢圓形的，兩頭尖尖的，可以用手抱著跑，也可以丟給隊友。"}, {"id": "q2", "q": "Touchdown（達陣）可以得到幾分？", "en": "Touchdown! Six points!", "options": ["1 分", "3 分", "6 分"], "answer": 2, "explain": "Touchdown 達陣得 6 分，是最高的分數。英文是 Touchdown, six points!"}, {"id": "q3", "q": "「隊伍」的英文是哪一個？", "options": ["team", "ball", "field"], "answer": 0, "explain": "team 是隊伍。ball 是球，field 是球場。"}, {"id": "q4", "q": "Patrick Mahomes 是哪一隊的四分衛？", "options": ["猛虎隊 Bengals", "酋長隊 Chiefs", "老鷹隊 Eagles"], "answer": 1, "explain": "Mahomes 是堪薩斯城酋長隊 Chiefs 的四分衛，隊服是紅色和金色的。"}, {"id": "q5", "q": "「We never give up.」是什麼意思？", "en": "We never give up.", "options": ["我們要回家了", "我們永不放棄", "我們要吃飯了"], "answer": 1, "explain": "never 是永遠不，give up 是放棄。We never give up 就是我們永不放棄！"}, {"id": "q6", "q": "球員頭上戴的保護裝備叫什麼？", "options": ["helmet 頭盔", "hat 帽子", "shoes 鞋子"], "answer": 0, "explain": "helmet 是頭盔，硬硬的，保護球員的頭不受傷。"}, {"id": "q7", "q": "Andy Reid 是做什麼的？", "options": ["裁判", "總教練", "啦啦隊"], "answer": 1, "explain": "Andy Reid 是酋長隊的總教練，負責想戰術和教球員，像一位溫暖的老師。"}, {"id": "q8", "q": "「catch」是什麼意思？", "en": "Catch the ball!", "options": ["踢球", "接球", "跑步"], "answer": 1, "explain": "catch 是接球。Catch the ball 就是接住球！"}, {"id": "q9", "q": "把球踢進球門的 field goal 得幾分？", "options": ["3 分", "6 分", "10 分"], "answer": 0, "explain": "field goal 射門得分得 3 分。達陣 touchdown 是 6 分，不要搞混喔。"}, {"id": "q10", "q": "紙牌魔術裡，「洗牌」的英文是哪一個？", "en": "Shuffle the cards.", "options": ["shuffle", "throw", "kick"], "answer": 0, "explain": "shuffle 是洗牌。Shuffle the cards 就是洗牌！"}]};
 function xQ(id){for(var i=0;i<FX.de.length;i++)if(FX.de[i].id===id)return FX.de[i];return null;}
